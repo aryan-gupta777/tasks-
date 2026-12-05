@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simple task list that saves tasks between visits.">
+  <title>Task List</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Task List home">task<span>.</span></a>
+    <p class="header-note">A little more focus, one task at a time.</p>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+      <h1 id="page-title">Make room for<br><span>what matters.</span></h1>
+      <p class="intro-copy">Add the things you want to get done. Your list stays saved in this browser, even after you refresh.</p>
+    </section>
+
+    <section class="task-panel" aria-labelledby="tasks-heading">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">THE CHECKLIST</p>
+          <h2 id="tasks-heading">Your tasks</h2>
+        </div>
+        <span class="task-count" id="task-count" aria-live="polite">0 tasks</span>
+      </div>
+
+      <form id="task-form" class="task-form">
+        <label class="sr-only" for="task-input">New task</label>
+        <input id="task-input" name="task" type="text" maxlength="160"
+               placeholder="What needs to get done?" autocomplete="off">
+        <button type="submit">Add task <span aria-hidden="true">+</span></button>
+      </form>
+      <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+
+      <ul class="task-list" id="task-list" aria-label="Task list"></ul>
+      <div class="empty-state" id="empty-state">
+        <span class="empty-icon" aria-hidden="true">✳</span>
+        <p><strong>Your list is clear.</strong><br>Add a task above to get started.</p>
+      </div>
+      <div class="panel-footer">
+        <span id="save-status">Saved on this device</span>
+        <button class="clear-button" id="clear-button" type="button" hidden>Clear all</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Simple tasks. Steady progress.</span>
+    <span>Stored locally in your browser</span>
+  </footer>
+</body>
+</html>
